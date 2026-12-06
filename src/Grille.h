@@ -7,7 +7,7 @@ using namespace std;
 
 
 class Grille {
-    private : 
+    private: 
     int lignes; 
     int colonnes; 
     vector<Cellule> cellules;
@@ -15,6 +15,13 @@ class Grille {
     public:
     Grille(int l, int c)
         : lignes(l), colonnes(c), cellules(l*c, Cellule(EtatsMort::instance())) {}
+
+    Grille(int l, int c, const std::vector<bool>& etats):lignes(l), colonnes(c) {
+        for(int i = 0; i<l*c; i++){
+            if(etats[i]){cellules.push_back(Cellule(EtatsVivant::instance()));}
+            else{cellules.push_back(Cellule(EtatsMort::instance()));}
+        }    
+    }
 
     int getLignes() const {
         return lignes;
@@ -47,7 +54,7 @@ class Grille {
          return total;
     }
 
-    bool calculerGenerationSuivante(const Regles& regles){
+    bool evoluer(const Regles& regles){
         vector<const Etats*> nouveaux(cellules.size());
 
         for (int l = 0; l <lignes ; l++){

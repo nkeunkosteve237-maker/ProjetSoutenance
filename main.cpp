@@ -22,6 +22,8 @@ int main() {
      return 0;
 }
      */
+
+/*     
  #include <iostream>
 #include "Grille.h"
 #include "EtatsVivant.h"
@@ -57,5 +59,44 @@ int main() {
     std::cout << "Generation 2 :" << std::endl;
     afficher(g);
 
+    return 0;
+}
+    */
+
+#include "Fichier.h"
+#include "Regles.h"
+#include "Affichage.h"
+#include "Jeu.h"
+#include <iostream>
+#include <string>
+
+int main(int argc, char* argv[]) {
+    if (argc < 4) {
+        std::cerr << "Usage : ./jeu <fichier> <console|graphique> <iterations>" << std::endl;
+        return 1;
+    }
+
+    std::string chemin = argv[1];
+    std::string mode = argv[2];
+    int maxIterations = std::stoi(argv[3]);
+
+    Grille grille = Fichier::charger(chemin);
+    if (grille.getLignes() == 0) {
+        return 1;
+    }
+
+    RegleConway regle;
+
+    Affichage* affichage;
+    if (mode == "console") {
+        affichage = new VueConsole("sortie");
+    } else {
+        affichage = new VueGraphique(grille.getLignes(), grille.getColonnes(), 20, 200);
+    }
+
+    Jeu jeu(grille, &regle);
+    jeu.lancer(affichage, maxIterations);
+
+    delete affichage;
     return 0;
 }
