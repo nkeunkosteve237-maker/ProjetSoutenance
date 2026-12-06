@@ -13,10 +13,16 @@ class Fichier{
             int ligne;
             int colonne;
             std::vector<bool> etats;
-            fichier >> ligne >> colonne;
+            if (!(fichier >> ligne >> colonne) || ligne <= 0 || colonne <= 0) {
+                std::cerr << "taille de grille invalide dans le fichier" << std::endl;
+                return Grille(0, 0);
+            }
             for(int i = 0; i<ligne*colonne; i++){
-                int valeur;
-                fichier >> valeur;
+                int valeur = 0;
+                if (!(fichier >> valeur)) {
+                    std::cerr << "il manque des cellules dans le fichier" << std::endl;
+                    return Grille(0, 0);
+                }
                 if (valeur == 1){etats.push_back(true);}
                 else{etats.push_back(false);}
             }

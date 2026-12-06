@@ -11,6 +11,7 @@ class Affichage {
         virtual void afficher(const Grille& grille , int iteration) = 0;
         virtual void terminer()  = 0;
         virtual bool estActif() const {return true;}
+        virtual bool estEnPause() const {return false;}
 };
 
 
@@ -21,7 +22,7 @@ class VueConsole : public Affichage {
         VueConsole(const std::string& dossierSortie) : dossierSortie (dossierSortie) {}
         
         void afficher(const Grille& grille , int iteration) override {
-            std::string chemin = dossierSortie + "/" + "itération_" + std::to_string(iteration) + ".txt";
+            std::string chemin = dossierSortie + "/" + "iteration_" + std::to_string(iteration) + ".txt";
             Fichier::sauvegarder(grille, chemin);
             std::cout<< chemin << std::endl;
         }
@@ -76,6 +77,8 @@ class VueGraphique : public Affichage {
         }
 
         bool estActif() const override {return fenetre.isOpen();}
+
+        bool estEnPause() const override {return enPause;}
 
         void terminer() override {}
         
