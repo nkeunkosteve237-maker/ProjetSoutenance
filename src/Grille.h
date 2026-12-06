@@ -1,5 +1,6 @@
 #pragma once 
 #include "Cellule.h"
+#include "EtatsVivant.h"
 #include "EtatsMort.h"
 #include "Regles.h"
 #include<vector>
@@ -54,7 +55,7 @@ class Grille {
          return total;
     }
 
-    bool evoluer(const Regles& regles){
+    bool calculerGenerationSuivante(const Regles& regles){
         vector<const Etats*> nouveaux(cellules.size());
 
         for (int l = 0; l <lignes ; l++){

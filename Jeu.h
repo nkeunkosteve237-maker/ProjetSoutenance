@@ -1,4 +1,4 @@
-#include once
+#pragma once
 class Jeu {
     private:
         int iteration =0;

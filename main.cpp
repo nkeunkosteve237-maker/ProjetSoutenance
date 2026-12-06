@@ -67,6 +67,7 @@ int main() {
 #include "Regles.h"
 #include "Affichage.h"
 #include "Jeu.h"
+#include "ReglesConway.h"
 #include <iostream>
 #include <string>
 
@@ -85,7 +86,7 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    RegleConway regle;
+    ReglesConway regle;
 
     Affichage* affichage;
     if (mode == "console") {
