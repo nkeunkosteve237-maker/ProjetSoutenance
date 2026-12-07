@@ -70,6 +70,7 @@ int main() {
 #include "ReglesConway.h"
 #include <iostream>
 #include <string>
+#include <filesystem>
 
 int main(int argc, char* argv[]) {
     if (argc < 4) {
@@ -89,11 +90,15 @@ int main(int argc, char* argv[]) {
     ReglesConway regle;
 
     Affichage* affichage;
-    if (mode == "console") {
-        affichage = new VueConsole("sortie");
-    } else {
-        affichage = new VueGraphique(grille.getLignes(), grille.getColonnes(), 20, 200);
-    }
+if (mode == "console") {
+    std::string dossier;
+    std::cout << "veuillez choisir où enregistrer les générations : ";
+    std::cin >> dossier;
+    std::filesystem::create_directories(dossier);
+    affichage = new VueConsole(dossier);
+} else {
+    affichage = new VueGraphique(grille.getLignes(), grille.getColonnes(), 20, 200);
+}
 
     Jeu jeu(grille, &regle);
     jeu.lancer(affichage, maxIterations);

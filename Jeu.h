@@ -17,7 +17,7 @@ class Jeu {
         Grille getGrille() const{return grille;}
 
         void lancer(Affichage* affichage, int maxIterations) {
-            while (iteration < maxIterations && affichage->estActif()) {
+            while (iteration <= maxIterations && affichage->estActif()) {
                 affichage->afficher(grille, iteration);
                 iterer();
             }
